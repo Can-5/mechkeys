@@ -43,12 +43,9 @@ jobs:
 
       - name: Build Windows EXE
         if: runner.os == 'Windows'
+        shell: pwsh
         run: |
-          pyinstaller --name mechkeys --onefile --windowed --noconfirm \
-            --specpath . --distpath dist/windows --workpath build/windows \
-            --hidden-import numpy --hidden-import sounddevice \
-            --hidden-import tkinter --hidden-import pynput \
-            mechkeys/__main__.py
+          pyinstaller --name mechkeys --onefile --windowed --noconfirm --specpath . --distpath dist/windows --workpath build/windows --hidden-import numpy --hidden-import sounddevice --hidden-import tkinter --hidden-import pynput mechkeys/__main__.py
           ls -lh dist/windows/mechkeys.exe
 
       - name: Build macOS App
