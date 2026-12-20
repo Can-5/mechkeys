@@ -7,11 +7,13 @@ CONFIG_DIR = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / 
 CONFIG_FILE = CONFIG_DIR / "config.json"
 
 DEFAULTS = {
-    "profile": "blue",          # blue | brown | red
+    "profile": "blue",          # see PROFILES keys
     "volume": 0.6,              # 0.0 .. 1.0
     "enabled": True,
     "play_modifiers": True,
     "play_on_repeat": False,
+    "samples_dir": "",          # optional folder of WAV files keyed by stem
+    "key_overrides": {},        # {key_name: {"press": "/path.wav", "release": "/path.wav"}}
 }
 
 def _valid_profiles():
@@ -37,6 +39,10 @@ def load() -> dict:
     if cfg["profile"] not in VALID_PROFILES:
         cfg["profile"] = "blue"
     cfg["volume"] = max(0.0, min(1.0, float(cfg["volume"])))
+    if not isinstance(cfg.get("key_overrides"), dict):
+        cfg["key_overrides"] = {}
+    if not isinstance(cfg.get("samples_dir"), str):
+        cfg["samples_dir"] = ""
     return cfg
 
 

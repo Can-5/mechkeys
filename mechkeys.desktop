@@ -1,6 +1,5 @@
-#!/usr/bin/env xdg-open
 [Desktop Entry]
-Name=Mechkeys
+Name=KeySound FX
 Comment=Mechanical keyboard sound simulator
 Exec=python -m mechkeys
 Type=Application

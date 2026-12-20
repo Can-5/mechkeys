@@ -6,11 +6,12 @@ import time
 from . import config as cfgmod
 from . import foxguard
 from .engine import MechKeysEngine
+from .profiles import PROFILES
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="mechkeys", description="Mechanical keyboard sound simulator")
-    parser.add_argument("--profile", choices=["blue", "brown", "red"], help="Switch profile")
+    parser.add_argument("--profile", choices=list(PROFILES.keys()), help="Switch profile")
     parser.add_argument("--volume", type=float, help="Volume 0.0-1.0")
     parser.add_argument("--no-gui", action="store_true", help="Run headless (daemon mode)")
     parser.add_argument("--list-devices", action="store_true", help="List detected keyboards and exit")

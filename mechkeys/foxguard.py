@@ -52,6 +52,13 @@ def validate_config(cfg: dict) -> dict:
     for key in ("enabled", "play_modifiers", "play_on_repeat"):
         val = cfg.get(key, out[key])
         out[key] = bool(val) if isinstance(val, (bool, int)) else out[key]
+    # strings
+    for key in ("samples_dir",):
+        val = cfg.get(key, out[key])
+        out[key] = str(val) if isinstance(val, str) else out[key]
+    # key_overrides dict passthrough
+    ko = cfg.get("key_overrides", out["key_overrides"])
+    out["key_overrides"] = ko if isinstance(ko, dict) else {}
     # size guard on serialized config
     return out
 

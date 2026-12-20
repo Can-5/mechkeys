@@ -104,8 +104,8 @@ class EvdevListener:
             for dev in r:
                 try:
                     for event in dev.read():
-                        if event.type == ecodes.EV_KEY and event.value == 1:
-                            self.on_key(self._classify(event.code))
+                        if event.type == ecodes.EV_KEY and event.value in (0, 1):
+                            self.on_key(event.code, self._classify(event.code), event.value)
                 except OSError:
                     # device removed
                     try:
@@ -159,11 +159,17 @@ class PynputListener:
 
         def on_press(key):
             try:
-                self.on_key(self._classify(key))
+                self.on_key(str(key), self._classify(key), 1)
             except Exception:
                 pass
 
-        self.listener = keyboard.Listener(on_press=on_press)
+        def on_release(key):
+            try:
+                self.on_key(str(key), self._classify(key), 0)
+            except Exception:
+                pass
+
+        self.listener = keyboard.Listener(on_press=on_press, on_release=on_release)
         self.listener.start()
 
     def stop(self):

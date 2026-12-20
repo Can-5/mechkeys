@@ -1,15 +1,19 @@
 #!/bin/bash
-# build-appimage.sh - Build Mechkeys as an AppImage (CachyOS/Arch)
+# build-appimage.sh - Build KeySound FX (mechkeys) as an AppImage
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VERSION="0.1.0"
+VERSION="0.2.0"
 APPDIR="${ROOT_DIR}/AppDir"
 
-# ---- 1. System deps ----
+echo "[build-appimage] KeySound FX v${VERSION}"
+
+# ---- 1. System deps (Arch/CachyOS/Fedora KDE) ----
 if command -v pacman >/dev/null 2>&1; then
     sudo pacman -S --needed --noconfirm \
         base-devel python python-pip portaudio tk wget curl squashfs-tools
+elif command -v dnf >/dev/null 2>&1; then
+    sudo dnf install -y python3 python3-pip portaudio tk wget curl squashfs-tools
 fi
 
 # ---- 2. Python deps ----
@@ -86,8 +90,8 @@ python3 -c "
 from PIL import Image, ImageDraw
 img = Image.new('RGBA', (256, 256), (30, 30, 30, 255))
 d = ImageDraw.Draw(img)
-d.rectangle([40, 80, 216, 176], fill=(70, 130, 180, 255), outline=(255,255,255,255), width=4)
-d.text((90, 110), 'MK', fill=(255,255,255,255))
+d.rectangle([40, 80, 216, 176], fill=(99, 102, 241, 255), outline=(255,255,255,255), width=4)
+d.text((95, 108), 'KSFX', fill=(255,255,255,255))
 img.save('${APPDIR}/mechkeys.png')
 img.resize((48,48)).save('${APPDIR}/usr/share/icons/hicolor/48x48/apps/mechkeys.png')
 img.save('${APPDIR}/usr/share/icons/hicolor/256x256/apps/mechkeys.png')
@@ -110,9 +114,7 @@ else
 fi
 
 ARCH=x86_64 ${APPIMAGETOOL} "${APPDIR}" \
-    "${ROOT_DIR}/Mechkeys-${VERSION}-x86_64.AppImage"
+    "${ROOT_DIR}/KeySoundFX-${VERSION}-x86_64.AppImage"
 
-echo "Done: ${ROOT_DIR}/Mechkeys-${VERSION}-x86_64.AppImage"
+echo "Done: ${ROOT_DIR}/KeySoundFX-${VERSION}-x86_64.AppImage"
 rm -rf "${APPDIR}" "${ROOT_DIR}/build" "${ROOT_DIR}/dist"
-SCRIPT
-echo "written"
