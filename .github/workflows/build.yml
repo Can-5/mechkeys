@@ -76,3 +76,29 @@ jobs:
             dist/macos/mechkeys.app/**
             KeySoundFX-macos.dmg
           retention-days: 30
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: KeySound FX ${{ github.ref_name }}
+          draft: false
+          prerelease: false
+          files: |
+            release-assets/**/*.AppImage
+            release-assets/**/mechkeys.exe
+            release-assets/**/mechkeys.app/**
+            release-assets/**/*.dmg
